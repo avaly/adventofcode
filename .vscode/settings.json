@@ -1,4 +1,5 @@
 {
+  "editor.inlineSuggest.enabled": false,
   "cSpell.enableFiletypes": [
     "!markdown",
     "!yaml"
