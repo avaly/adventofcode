@@ -42,8 +42,8 @@ export default class Coords {
 		return new Coords(x, y);
 	}
 
-	get manhattanDistance(): number {
-		return Math.abs(this.x) + Math.abs(this.y);
+	static manhattanDistance(one: Coords, two: Coords) {
+		return Math.abs(one.x - two.x) + Math.abs(one.y - two.y);
 	}
 
 	add(other: Coords | Vector2D) {

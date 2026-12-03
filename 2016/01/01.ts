@@ -1,16 +1,16 @@
-import { OrientationLeft, OrientationRight, OrientationVector2D } from '../../utils/constants';
-import Coords from '../../utils/Coords';
-import { Orientation } from '../../utils/types';
+import { OrientationLeft, OrientationRight, OrientationVector2D } from '../../utils/constants.ts';
+import Coords from '../../utils/Coords.ts';
+import type { Orientation } from '../../utils/types.ts';
 
 type Step = ['L' | 'R', number];
 
 function parse(input: string[]): Step[] {
-	const data = [];
+	const data: Step[] = [];
 
 	for (const line of input) {
 		const moves = line.split(', ');
 		for (const move of moves) {
-			data.push([move.charAt(0), parseInt(move.substring(1), 10)]);
+			data.push([move.charAt(0) as 'L' | 'R', parseInt(move.substring(1), 10)]);
 		}
 	}
 
@@ -42,9 +42,9 @@ export function solve(input: string[], returnFirstVisited: boolean): Coords {
 }
 
 export function part1(input: string[]): number {
-	return solve(input, false).manhattanDistance;
+	return Coords.manhattanDistance(Coords.raw(0, 0), solve(input, false));
 }
 
 export function part2(input: string[]): number {
-	return solve(input, true).manhattanDistance;
+	return Coords.manhattanDistance(Coords.raw(0, 0), solve(input, true));
 }

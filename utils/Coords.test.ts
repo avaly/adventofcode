@@ -142,4 +142,15 @@ describe('Coords', () => {
 			strictEqual(pos.y, expectedY);
 		}
 	});
+
+	test('manhattanDistance', () => {
+		for (const [point1, point2, expected] of [
+			[Coords.raw(0, 0), Coords.raw(0, 0), 0],
+			[Coords.raw(0, 0), Coords.raw(1, 1), 2],
+			[Coords.raw(0, 0), Coords.raw(2, 4), 6],
+			[Coords.raw(3, 4), Coords.raw(1, 2), 4],
+		] as const) {
+			strictEqual(Coords.manhattanDistance(point1, point2), expected);
+		}
+	});
 });
